@@ -174,8 +174,8 @@ Build configuration lives in the `build-logic` included build as convention plug
 
 - Android: `./gradlew :androidApp:installDebug`, or the run configuration in Android Studio.
 - iOS: open `iosApp/iosApp.xcodeproj` in Xcode and run it (the build phase compiles the `Shared` framework with Gradle).
-- Desktop: `./gradlew :desktopApp:run` (hot reload: `./gradlew :desktopApp:hotRun --auto`).
-- Web: `./gradlew :webApp:wasmJsBrowserDevelopmentRun` (older browsers: `:webApp:jsBrowserDevelopmentRun`).
+- Desktop: `./gradlew :desktopApp:run`, or the shared `desktopApp` run configuration (`.run/`) in Android Studio (hot reload: `./gradlew :desktopApp:hotRun --auto`).
+- Web: `./gradlew :webApp:wasmJsBrowserDevelopmentRun`, or the shared `webApp` run configuration (`.run/`) in Android Studio (older browsers: `:webApp:jsBrowserDevelopmentRun`).
 
 ### 🔍 Static analysis (Detekt)
 
