@@ -11,8 +11,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.samuelav.domain.model.models.Todo
+import com.samuelav.domain.model.models.fakeTodos
 import com.samuelav.domain.model.utils.Error
 import com.samuelav.presentation.common.extensions.handleErrorMessage
 import com.samuelav.presentation.common.resources.Res
@@ -23,6 +25,7 @@ import com.samuelav.presentation.common.ui.composables.base.ButtonText
 import com.samuelav.presentation.common.ui.composables.base.Heading1
 import com.samuelav.presentation.common.ui.composables.base.Screen
 import com.samuelav.presentation.common.ui.composables.components.AppButton
+import com.samuelav.presentation.common.ui.theme.AppTheme
 import com.samuelav.presentation.common.ui.theme.AppTheme.colors
 import com.samuelav.presentation.common.ui.theme.AppTheme.spacing
 import org.jetbrains.compose.resources.stringResource
@@ -86,4 +89,34 @@ private fun MainReadyContent(todos: List<Todo>) {
 internal object MainScreenTestTags {
     const val ERROR_MESSAGE = "main_error_message"
     const val RETRY_BUTTON = "main_retry_button"
+}
+
+@Preview
+@Composable
+private fun MainScreenLoadingPreview() {
+    AppTheme {
+        Screen(titleTopBar = stringResource(Res.string.nav_item_home)) {
+            MainLoadingContent()
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun MainScreenReadyPreview() {
+    AppTheme {
+        Screen(titleTopBar = stringResource(Res.string.nav_item_home)) {
+            MainReadyContent(todos = fakeTodos)
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun MainScreenFailurePreview() {
+    AppTheme {
+        Screen(titleTopBar = stringResource(Res.string.nav_item_home)) {
+            MainFailureContent(error = Error.Network, onRetryClick = {})
+        }
+    }
 }
