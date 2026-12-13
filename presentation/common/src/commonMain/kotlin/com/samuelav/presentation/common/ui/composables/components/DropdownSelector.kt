@@ -45,11 +45,11 @@ fun <T> DropdownSelector(
                 Icon(
                     modifier = Modifier.size(16.dp),
                     painter =
-                    if (isDropdownMenuExpanded) {
-                        icons.chevronUp.painter
-                    } else {
-                        icons.chevronDown.painter
-                    },
+                        if (isDropdownMenuExpanded) {
+                            icons.chevronUp.painter
+                        } else {
+                            icons.chevronDown.painter
+                        },
                     contentDescription = null,
                     tint = colors.onSurface
                 )

@@ -12,9 +12,9 @@ fun App() {
     AppTheme {
         AppScaffold(
             modifier =
-            Modifier.fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding(),
+                Modifier.fillMaxSize()
+                    .statusBarsPadding()
+                    .navigationBarsPadding(),
         )
     }
 }

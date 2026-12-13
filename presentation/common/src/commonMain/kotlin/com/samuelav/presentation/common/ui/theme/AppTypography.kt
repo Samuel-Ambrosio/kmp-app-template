@@ -74,16 +74,16 @@ data class AppTypography internal constructor(
         bodySmallRegular = bodySmallRegular.copy(fontFamily = fontFamily),
         button = button.copy(fontFamily = fontFamily),
         materialTypography =
-        MaterialTypography(
-            headlineLarge = headingH1.copy(fontFamily = fontFamily),
-            headlineMedium = headingH2.copy(fontFamily = fontFamily),
-            titleLarge = bodyLargeBold.copy(fontFamily = fontFamily),
-            titleMedium = bodyMediumBold.copy(fontFamily = fontFamily),
-            bodyLarge = bodyLargeRegular.copy(fontFamily = fontFamily),
-            bodyMedium = bodyMediumRegular.copy(fontFamily = fontFamily),
-            bodySmall = bodySmallRegular.copy(fontFamily = fontFamily),
-            labelLarge = button.copy(fontFamily = fontFamily),
-        ),
+            MaterialTypography(
+                headlineLarge = headingH1.copy(fontFamily = fontFamily),
+                headlineMedium = headingH2.copy(fontFamily = fontFamily),
+                titleLarge = bodyLargeBold.copy(fontFamily = fontFamily),
+                titleMedium = bodyMediumBold.copy(fontFamily = fontFamily),
+                bodyLarge = bodyLargeRegular.copy(fontFamily = fontFamily),
+                bodyMedium = bodyMediumRegular.copy(fontFamily = fontFamily),
+                bodySmall = bodySmallRegular.copy(fontFamily = fontFamily),
+                labelLarge = button.copy(fontFamily = fontFamily),
+            ),
     )
 }
 

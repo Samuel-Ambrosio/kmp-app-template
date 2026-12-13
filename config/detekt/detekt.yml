@@ -49,6 +49,8 @@ style:
 
 ktlint:
   active: true
+  # Indent a wrapped argument value one level past its argument (see engineering-principles.md).
+  code_style: 'ktlint_official'
   MaximumLineLength:
     maxLineLength: 140
   # Keep the project's existing style: these ktlint 1.x rules would reflow every signature
@@ -60,6 +62,8 @@ ktlint:
   ClassSignature:
     active: false
   FunctionSignature:
+    active: false
+  ParameterListWrapping:
     active: false
   StatementWrapping:
     active: false
