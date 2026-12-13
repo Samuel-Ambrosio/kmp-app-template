@@ -23,6 +23,21 @@ kotlin {
         namespace = Namespaces.App
     }
 
+    // Only iOS has a system glass material for the floating bottom bar (UIGlassEffect, iOS 26+):
+    // the rest of the targets paint it with the theme's surfaceContainer.
+    applyDefaultHierarchyTemplate {
+        common {
+            group("nonIos") {
+                // withAndroidTarget() only matches the legacy Android target, not the one that
+                // com.android.kotlin.multiplatform.library creates.
+                withCompilations { it.target.name == "android" }
+                withJvm()
+                withJs()
+                withWasmJs()
+            }
+        }
+    }
+
     // The iOS app links this module as the static "Shared" framework (imported from Swift as `Shared`)
     targets.withType<KotlinNativeTarget>().configureEach {
         binaries.framework {

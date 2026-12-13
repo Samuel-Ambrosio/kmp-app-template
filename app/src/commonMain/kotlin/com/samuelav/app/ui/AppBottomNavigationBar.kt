@@ -4,8 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
@@ -30,7 +29,6 @@ import com.samuelav.presentation.common.ui.theme.AppTheme.spacing
 import org.jetbrains.compose.resources.stringResource
 
 private val BAR_HEIGHT = 60.dp
-private const val BAR_ALPHA = 0.92f
 private val ITEM_WIDTH = 64.dp
 private val ITEM_HEIGHT = 48.dp
 private val ITEM_ICON_SIZE = 24.dp
@@ -62,18 +60,19 @@ private fun AppBottomNavigationBarContent(
     currentNavItem: NavItem,
     onNavItemClick: (NavItem) -> Unit,
 ) {
-    Surface(
+    // iOS paints the bar in a native glass view that Compose cannot measure, so the bar states its
+    // own size instead of wrapping its items.
+    val barWidth = ITEM_WIDTH * navItems.size + spacing.m * (navItems.size + 1)
+
+    BottomNavigationBarSurface(
         modifier =
             Modifier
                 .padding(horizontal = spacing.m, vertical = spacing.xs)
-                .height(BAR_HEIGHT),
-        shape = CircleShape,
-        color = colors.surfaceContainer.copy(alpha = BAR_ALPHA),
-        contentColor = colors.primary,
+                .size(width = barWidth, height = BAR_HEIGHT),
     ) {
         Row(
-            modifier = Modifier.fillMaxHeight().padding(horizontal = spacing.m),
-            horizontalArrangement = Arrangement.spacedBy(spacing.m),
+            modifier = Modifier.fillMaxSize(),
+            horizontalArrangement = Arrangement.spacedBy(spacing.m, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             navItems.forEach { navItem ->
