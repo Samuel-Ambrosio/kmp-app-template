@@ -139,6 +139,52 @@ internal fun rememberResolvedIllustration(illustration: Illustration?): Illustra
 internal fun HeroImage(illustration: Illustration) { /* only paints what it receives */ }
 ```
 
+## `@Preview` — mandatory on every component and screen
+
+**Every Composable that paints UI ships with at least one `@Preview` in the same file**: shared components in `presentation:common`, screens, and the visual sub-components of a screen. A change that adds a Composable without a preview is not finished.
+
+- **One preview per state.** If the Composable has states (`Loading`/`Ready`/`Failure`, empty list, selected/unselected, guest vs. signed in), **each one gets its own preview**. A single preview of the happy path is not enough: the state nobody ever renders is the one that breaks.
+- **Light theme only**: a plain `@Preview`. Do not add `@PreviewLightDark` or a `uiMode` variant: dark mode is checked on a device, not by doubling every preview in the project.
+- **The data comes from the project's fakes**, never invented inline: `fakeTodo`/`fakeTodos` (`domain:model`) for the sample domain, and the type's own source for a fixed list (`AppConfiguration().navItems`). A fake that does not exist yet is added next to its model, not copied into the preview.
+- `private`, named `<Composable>Preview`, or `<Composable><State>Preview` when there is one per state (`MainScreenFailurePreview`).
+- Always at the end of the file (block 4 of "Declaration order inside the file"), and the body wraps the content in `AppTheme { ... }`.
+
+### A preview never resolves state
+
+A preview must not need Koin, a ViewModel or `AppState`: `koinInject()`/`koinViewModel()` do not resolve in the preview and `rememberAppState()` needs the graph. **A Composable that cannot be previewed is not a preview problem: it is a Composable mixing state resolution with painting.**
+
+Split it as `MainScreen` does: a stateful entry point that resolves the ViewModel/`AppState` and derives the data, and a stateless `XxxContent(data, onXClick)` that only receives values and callbacks. The preview goes over the stateless one.
+
+```kotlin
+@Composable
+internal fun AppBottomNavigationBar(appState: AppState) {        // resolves state
+    AppBottomNavigationBarContent(
+        navItems = navItems,
+        currentNavItem = currentNavItem,
+        onNavItemClick = { navItem -> appState.navBackStack.clearAndAdd(...) },
+    )
+}
+
+@Composable
+private fun AppBottomNavigationBarContent(                       // only paints
+    navItems: List<NavItem>,
+    currentNavItem: NavItem,
+    onNavItemClick: (NavItem) -> Unit,
+) { ... }
+
+@Preview
+@Composable
+private fun AppBottomNavigationBarPreview() {
+    AppTheme {
+        AppBottomNavigationBarContent(
+            navItems = AppConfiguration().navItems,
+            currentNavItem = NavItem.Home,
+            onNavItemClick = {},
+        )
+    }
+}
+```
+
 ## Declaration order inside the file
 
 **Do not declare classes or helper functions in the middle of the file, between Composables.** Mandatory order, top to bottom:

@@ -127,6 +127,38 @@ Naming them does not change the code: it gives a shared vocabulary to recognize 
 
 ---
 
+## Multi-line argument values — one extra indent level
+
+When a named argument's value does not fit on the same line, **the value goes on the next line indented one more level**, never at the argument's own indentation. A `Modifier` chain that wraps starts with a bare `Modifier` and puts every call on its own line.
+
+```kotlin
+// ✅
+Box(
+    modifier =
+        Modifier
+            .size(width = ITEM_WIDTH, height = ITEM_HEIGHT)
+            .clip(CircleShape)
+            .selectable(
+                selected = isSelected,
+                onClick = onClick,
+            ),
+    contentAlignment = Alignment.Center,
+)
+
+// ❌ value at the argument's own indentation, first call glued to `Modifier`
+Box(
+    modifier =
+    Modifier.size(width = ITEM_WIDTH, height = ITEM_HEIGHT)
+        .clip(CircleShape),
+)
+```
+
+This is only about values that already wrap: one that fits on a single line stays there (`modifier = Modifier.fillMaxSize()`). It applies to any argument, not just `Modifier`: `colorScheme = lightColorScheme(...)`, `entryDecorators = listOf(...)`, a multi-line `if`/`when` as a value.
+
+ktlint enforces it: `code_style: 'ktlint_official'` in the `ktlint` section of `config/detekt/detekt.yml`. `./gradlew detekt -PdetektAutoCorrect=true` reindents it for you.
+
+---
+
 ## Code comments — only when asked
 
 Zero new inline comments or KDoc unless the user explicitly asks for them. The code explains itself; if a decision needs justification, it goes in the PR description or the conversation, not in the file. The exception is a platform constraint that the code cannot express and that someone would otherwise "fix" (why web has no `Dispatchers.IO`, why iOS screenshots need an absolute path): one line, next to the code it explains.
