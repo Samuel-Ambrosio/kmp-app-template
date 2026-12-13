@@ -19,6 +19,7 @@ data class AppColors internal constructor(
 
     val background by lazy { colorScheme.background }
     val surface by lazy { colorScheme.surface }
+    val surfaceContainer by lazy { colorScheme.surfaceContainer }
 
     val onPrimary by lazy { colorScheme.onPrimary }
     val onSecondary by lazy { colorScheme.onSecondary }

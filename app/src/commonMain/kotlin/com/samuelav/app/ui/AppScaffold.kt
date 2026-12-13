@@ -1,7 +1,10 @@
 package com.samuelav.app.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme.shapes
@@ -9,6 +12,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.samuelav.presentation.common.app.AppState
 import com.samuelav.presentation.common.app.rememberAppState
@@ -27,15 +31,6 @@ internal fun AppScaffold(
 
     Scaffold(
         modifier = modifier,
-        bottomBar = {
-            AnimatedVisibility(
-                visible = isBottomBarVisible,
-                enter = animations.bottomBarVisibilityEnter,
-                exit = animations.bottomBarVisibilityExit,
-            ) {
-                AppBottomNavigationBar(appState = appState)
-            }
-        },
         snackbarHost = {
             SnackbarHost(appState.snackbarHostState) { data ->
                 Snackbar(
@@ -47,13 +42,32 @@ internal fun AppScaffold(
         },
         content = { innerPadding ->
             Column(modifier = Modifier.padding(paddingValues = innerPadding)) {
-                AppNavHost(
-                    modifier = Modifier.weight(1f),
-                    appState = appState,
-                )
+                Box(modifier = Modifier.weight(1f)) {
+                    AppNavHost(
+                        modifier = Modifier.fillMaxSize(),
+                        appState = appState,
+                    )
+
+                    FloatingBottomNavigationBar(
+                        appState = appState,
+                        isVisible = isBottomBarVisible,
+                    )
+                }
 
                 AdvertBanner(modifier = Modifier.fillMaxWidth())
             }
         }
     )
+}
+
+@Composable
+private fun BoxScope.FloatingBottomNavigationBar(appState: AppState, isVisible: Boolean) {
+    AnimatedVisibility(
+        modifier = Modifier.align(Alignment.BottomCenter),
+        visible = isVisible,
+        enter = animations.bottomBarVisibilityEnter,
+        exit = animations.bottomBarVisibilityExit,
+    ) {
+        AppBottomNavigationBar(appState = appState)
+    }
 }

@@ -9,8 +9,10 @@ internal val blueberry = Color(0xFF4F7FFA)
 internal val azureWhite = Color(0xFFD2DFFF)
 
 internal val lotion = Color(0xFFFBFBFB)
+internal val cultured = Color(0xFFF0F0F2)
 internal val eerieBlack = Color(0xFF201D1D)
 internal val raisinBlack = Color(0xFF242222)
+internal val jet = Color(0xFF2F2C2C)
 
 internal val celticBlue = Color(0xFF2365C7)
 internal val americanGreen = Color(0xFF49B336)
@@ -30,16 +32,17 @@ internal val BaseLightAppColors =
         primaryVariant = blueberry,
         secondaryVariant = azureWhite,
         colorScheme =
-        lightColorScheme(
-            primary = celticBlueLight,
-            secondary = azureWhite,
-            background = Color.White,
-            surface = lotion,
-            onPrimary = Color.White,
-            onSecondary = Color.White,
-            onSurface = eerieBlack,
-            onBackground = eerieBlack,
-        )
+            lightColorScheme(
+                primary = celticBlueLight,
+                secondary = azureWhite,
+                background = Color.White,
+                surface = lotion,
+                surfaceContainer = cultured,
+                onPrimary = Color.White,
+                onSecondary = Color.White,
+                onSurface = eerieBlack,
+                onBackground = eerieBlack,
+            )
     )
 
 internal val BaseDarkAppColors =
@@ -51,14 +54,15 @@ internal val BaseDarkAppColors =
         primaryVariant = celticBlueLight,
         secondaryVariant = azureWhite,
         colorScheme =
-        darkColorScheme(
-            primary = blueberry,
-            secondary = azureWhite,
-            background = eerieBlack,
-            surface = raisinBlack,
-            onPrimary = Color.White,
-            onSecondary = Color.White,
-            onSurface = Color.White,
-            onBackground = Color.White,
-        )
+            darkColorScheme(
+                primary = blueberry,
+                secondary = azureWhite,
+                background = eerieBlack,
+                surface = raisinBlack,
+                surfaceContainer = jet,
+                onPrimary = Color.White,
+                onSecondary = Color.White,
+                onSurface = Color.White,
+                onBackground = Color.White,
+            )
     )
